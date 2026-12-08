@@ -35,3 +35,23 @@ h1,h2,p{ text-wrap:pretty }
 .distance-art.is-active .orb-b{animation:target-tremble .36s ease-out .92s both}
 @keyframes target-tremble{0%,100%{transform:translateX(50%)}25%{transform:translateX(calc(50% + 2px))}65%{transform:translateX(calc(50% - 2px))}}
 @media(prefers-reduced-motion:reduce){.distance-art.is-active .orb-a,.distance-art.is-active .impact-burst:before,.distance-art.is-active .impact-burst i,.distance-art.is-active .orb-b{animation:none!important}}
+
+
+/* Draggable white orb and a delicate glass-like fracture at the far edge. */
+.distance-art .orb-a{left:20%;right:auto;opacity:1!important;animation:none!important;transition:left .08s linear,background .22s ease,box-shadow .22s ease;cursor:grab;touch-action:none;z-index:4;outline:none}
+.distance-art .orb-a:hover{box-shadow:0 0 24px #d7e9ffcc,0 0 48px #9ccaff88}
+.distance-art .orb-a.is-grabbing{cursor:grabbing;transform:translateX(-50%) scale(1.12)}
+.distance-art .orb-a:focus-visible{outline:2px solid #e7f2ff;outline-offset:5px}
+.distance-art .orb-a.is-black{background:radial-gradient(circle at 32% 28%,#42516a 0,#101a2b 40%,#02050a 100%);border-color:#a5b8d4;box-shadow:0 0 24px #050a16,0 0 45px #a9c9f233}
+.distance-art .orb-a.is-black:after{opacity:0}
+.glass-cracks{position:absolute;top:50%;width:86px;height:86px;overflow:visible;z-index:5;pointer-events:none;transform:translate(-50%,-50%) scale(.8);opacity:0}
+.glass-cracks path{fill:none;stroke:#e9f5ff;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:260;filter:drop-shadow(0 0 3px #c5e4ff)}
+.distance-art.is-shattered .glass-cracks{animation:glass-flash .42s ease-out forwards}
+.distance-art.is-shattered .glass-cracks path{animation:glass-fracture .48s ease-out forwards}
+@keyframes glass-fracture{to{stroke-dashoffset:0}}
+@keyframes glass-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}35%{opacity:1}100%{opacity:.8;transform:translate(-50%,-50%) scale(1.1)}}
+.glass-shard{position:absolute;left:20%;top:50%;width:8px;height:10px;z-index:6;opacity:0;pointer-events:none;background:linear-gradient(135deg,#eff8ffdd,#8caed566 65%,#d8ebff88);border:1px solid #e0f0ff9c;clip-path:polygon(50% 0,100% 72%,26% 100%,0 27%);filter:drop-shadow(0 0 4px #b4d8ff);transform:translate(-50%,-50%) scale(.2)}
+.distance-art.is-shattered .glass-shard{animation:glass-shatter .8s cubic-bezier(.12,.7,.2,1) var(--shard-delay,0ms) forwards}
+@keyframes glass-shatter{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}13%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--shard-x)),calc(-50% + var(--shard-y))) rotate(var(--shard-turn)) scale(.18);filter:blur(2px)}}
+.distance-art.is-shattered .orb-b{animation:target-tremble .32s ease-out both}
+@media(prefers-reduced-motion:reduce){.distance-art .orb-a{transition:none}.distance-art.is-shattered .glass-cracks,.distance-art.is-shattered .glass-cracks path,.distance-art.is-shattered .glass-shard{animation:none!important}.distance-art.is-shattered .glass-cracks{opacity:1;transform:translate(-50%,-50%) scale(1)}.distance-art.is-shattered .glass-cracks path{stroke-dashoffset:0}.distance-art.is-shattered .glass-shard{opacity:0}}
