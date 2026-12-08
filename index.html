@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081526">
+  <meta name="description" content="ふたりぼっちも、悪くないと思っていた。青い夜に残る、ひとり分の気持ち。">
+  <title>ふたりぼっち — あおい夜の記録</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="ふたりぼっち ホーム"><span class="wordmark-dot"></span>ふたりぼっち</a>
+    <a class="header-link" href="#letter">ひとり分の手紙 <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="orbit orbit-one" aria-hidden="true"></div>
+      <div class="orbit orbit-two" aria-hidden="true"></div>
+      <span class="tiny-star star-one" aria-hidden="true">✳</span>
+      <span class="tiny-star star-two" aria-hidden="true">✳</span>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> 夜の底に、まだいる</p>
+        <h1 id="hero-title">ふたりぼっちも<br><em>悪くない</em>と思っていたよ。</h1>
+        <p class="hero-sub">きみとなら世界の隅っこだって居場所になる。僕はそう信じていた。</p>
+        <a class="scroll-cue" href="#poem"><span class="scroll-line"></span>つづきを読む</a>
+      </div>
+      <div class="hero-index" aria-hidden="true"><span>NO.</span> 01 <i></i> BLUE HOUR</div>
+      <img class="hero-heart" src="img/cracked-blue-heart.svg" alt="" aria-hidden="true">
+    </section>
+
+    <section class="poem-section" id="poem" aria-labelledby="poem-title">
+      <div class="section-label"><span>01</span><span class="label-rule"></span><span>置き去りの言葉</span></div>
+      <div class="poem-layout">
+        <div class="poem-aside"><span class="vertical-note">きみのいない夜の記録</span><span class="aside-mark">✳</span></div>
+        <div class="poem" id="letter">
+          <p class="poem-kicker">あのとき、言えなかったこと</p>
+          <h2 id="poem-title">君が帰った後も、<br>夜は続いていた。</h2>
+          <div class="poem-divider"><span></span><i>✳</i><span></span></div>
+          <div class="novel-copy">
+            <p>どうやらふたりでいたいと思っていたのは僕だけだったみたいだ。</p>
+            <p>同じ夜を見ていると思っていた。寂しさも分け合っているのだと信じていた。</p>
+            <p>けれどきみはひとりで帰れる人だった。</p>
+            <p>それでも隣にいた時間まで嘘にはしたくない。</p>
+          </div>
+        </div>
+        <div class="poem-side-note"><span>BLUE HOUR</span><span class="side-note-line"></span><span>午前 02:17</span></div>
+      </div>
+    </section>
+
+    <section class="distance-section" aria-labelledby="distance-title">
+      <div class="distance-inner">
+        <p class="eyebrow"><span></span> きみとぼくの距離</p>
+        <h2 id="distance-title">手を伸ばしても<br><em>届かないと知っている。</em></h2>
+        <div class="novel-copy">
+          <p>忘れたいわけではない。きみのいない明日に少しずつ慣れていくだけだ。</p>
+          <p>それでもふとした瞬間にきみを探してしまう。</p>
+          </div>
+        <div class="distance-art" aria-hidden="true"><span class="distance-orb orb-a"></span><span class="distance-orb orb-b"></span><span class="distance-thread"></span><span class="distance-caption">0.0 cm <i>→</i> ∞</span></div>
+      </div>
+    </section>
+
+    <section class="ending" aria-label="おわりに">
+      <span class="ending-star" aria-hidden="true">✳</span>
+      <p>あの夜に戻れたなら。</p>
+      <h2>僕はもう一度<br>きみの隣を選ぶだろう。</h2>
+      <button class="memory-button" id="memoryButton" type="button" aria-pressed="false"><span class="button-icon" aria-hidden="true">✳</span><span class="button-label">夜に灯りをともす</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+      <p class="button-hint" id="buttonHint" aria-live="polite">押すと、夜の色が変わります。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="wordmark" href="#top"><span class="wordmark-dot"></span>ふたりぼっち</a><span>きみのいない夜にも、星はある。</span><span class="footer-year">A NOTE LEFT IN BLUE</span></footer>
+</body>
+</html>
