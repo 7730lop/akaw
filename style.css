@@ -17,3 +17,21 @@ h1,h2,p{ text-wrap:pretty }
 .distance-inner .novel-copy{font-size:12px;color:#a9bbd1;margin-top:28px}
 .poem-foot{margin-top:0}
 @media(max-width:700px){.novel-copy{line-height:2.3;letter-spacing:.055em}.poem .novel-copy,.distance-inner .novel-copy{font-size:11px}.poem .novel-copy{margin-top:34px}.distance-inner .novel-copy{margin-top:22px}}
+
+
+/* A small white heart of light that travels and dissolves before reaching the dark orb. */
+.distance-orb.orb-a{background:radial-gradient(circle at 32% 28%,#fff 0,#f1f7ff 38%,#abcdf2 74%,#6e96c4 100%);border-color:#e6f2ff;box-shadow:0 0 18px #b8d8ff99,0 0 42px #88baff55;z-index:2}
+.distance-orb.orb-a:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;left:5px;top:4px;background:#fff;filter:blur(1px);opacity:.92}
+.distance-art.is-active .orb-a{animation:orb-launch 1.35s cubic-bezier(.18,.72,.28,1) forwards}
+@keyframes orb-launch{0%{left:20%;opacity:1;transform:translateX(-50%) scale(1)}58%{left:58%;opacity:1;transform:translateX(-50%) scale(.95)}72%{left:58%;opacity:0;transform:translateX(-50%) scale(.38)}100%{left:58%;opacity:0;transform:translateX(-50%) scale(.15)}}
+.impact-burst{position:absolute;left:58%;top:50%;width:1px;height:1px;z-index:3;pointer-events:none}
+.impact-burst:before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border:1px solid #dcecff;border-radius:50%;box-shadow:0 0 18px #b9d9ff;transform:translate(-50%,-50%) scale(.2);opacity:0}
+.distance-art.is-active .impact-burst:before{animation:burst-ring .72s ease-out .8s both}
+@keyframes burst-ring{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}16%{opacity:.95}100%{transform:translate(-50%,-50%) scale(3.6);opacity:0}}
+.impact-burst i{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#d9ecff;box-shadow:0 0 9px #c4e2ff;opacity:0;transform:translate(-50%,-50%) scale(.25)}
+.distance-art.is-active .impact-burst i{animation:burst-specks .78s cubic-bezier(.15,.65,.25,1) .82s both}
+.impact-burst i:nth-child(1){--dx:-31px;--dy:-28px}.impact-burst i:nth-child(2){--dx:-17px;--dy:-39px}.impact-burst i:nth-child(3){--dx:8px;--dy:-35px}.impact-burst i:nth-child(4){--dx:29px;--dy:-20px}.impact-burst i:nth-child(5){--dx:34px;--dy:8px}.impact-burst i:nth-child(6){--dx:15px;--dy:31px}.impact-burst i:nth-child(7){--dx:-12px;--dy:34px}.impact-burst i:nth-child(8){--dx:-34px;--dy:16px}
+@keyframes burst-specks{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.12);filter:blur(2px)}}
+.distance-art.is-active .orb-b{animation:target-tremble .36s ease-out .92s both}
+@keyframes target-tremble{0%,100%{transform:translateX(50%)}25%{transform:translateX(calc(50% + 2px))}65%{transform:translateX(calc(50% - 2px))}}
+@media(prefers-reduced-motion:reduce){.distance-art.is-active .orb-a,.distance-art.is-active .impact-burst:before,.distance-art.is-active .impact-burst i,.distance-art.is-active .orb-b{animation:none!important}}
