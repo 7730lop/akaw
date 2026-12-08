@@ -64,8 +64,56 @@ if (distanceTrack && whiteOrb && darkOrb) {
       hasShattered = true;
       distanceTrack.classList.add("is-shattered");
       whiteOrb.classList.add("is-black");
-      const x = end / track.width * 100;
-      crack.innerHTML = '<path d="M' + x + ' 50 L' + (x-9) + ' 41 L' + (x-17) + ' 43 L' + (x-26) + ' 25 L' + (x-42) + ' 20 L0 3 M' + x + ' 50 L' + (x-8) + ' 59 L' + (x-18) + ' 63 L' + (x-27) + ' 79 L' + (x-43) + ' 83 L0 99 M' + x + ' 50 L' + (x+8) + ' 43 L' + (x+17) + ' 45 L' + (x+27) + ' 30 L' + (x+42) + ' 31 L' + (x+56) + ' 17 L100 5 M' + x + ' 50 L' + (x+9) + ' 56 L' + (x+19) + ' 54 L' + (x+31) + ' 69 L' + (x+48) + ' 71 L100 97 M' + x + ' 50 L' + (x-3) + ' 39 L' + (x+3) + ' 30 L' + (x+1) + ' 19 L' + (x+13) + ' 0 M' + x + ' 50 L' + (x+1) + ' 62 L' + (x-4) + ' 73 L' + (x+2) + ' 85 L' + (x-2) + ' 100 M' + (x-26) + ' 25 L' + (x-19) + ' 15 L' + (x-22) + ' 5 M' + (x+27) + ' 30 L' + (x+31) + ' 18 L' + (x+44) + ' 12 M' + (x-27) + ' 79 L' + (x-23) + ' 91 L' + (x-34) + ' 96 M' + (x+31) + ' 69 L' + (x+29) + ' 84 L' + (x+42) + ' 91"/>';
+      const width = track.width;
+      const height = track.height;
+      const cx = end;
+      const cy = height / 2;
+      const rx = Math.min(width * 0.24, 210);
+      const ry = height * 0.43;
+      const count = 16;
+      const angleAt = (index) => -Math.PI + index * Math.PI * 2 / count;
+      const pointAt = (index, radius) => ({
+        x: cx + Math.cos(angleAt(index)) * rx * radius,
+        y: cy + Math.sin(angleAt(index)) * ry * radius
+      });
+      const paths = [];
+      crack.setAttribute("viewBox", "0 0 " + width + " " + height);
+      crack.setAttribute("preserveAspectRatio", "none");
+
+      // Tight radial fractures and broken rings make a spiderweb around the impact.
+      for (let i = 0; i < count; i += 1) {
+        const edge = pointAt(i, 1);
+        const kink = pointAt(i, 0.57);
+        kink.x += Math.sin(i * 2.4) * 4;
+        kink.y += Math.cos(i * 1.7) * 3;
+        paths.push("M" + cx + " " + cy + " L" + kink.x + " " + kink.y + " L" + edge.x + " " + edge.y);
+      }
+      [0.28, 0.51, 0.74, 0.96].forEach((radius, ring) => {
+        for (let i = 0; i < count; i += 1) {
+          const from = pointAt(i, radius);
+          const to = pointAt(i + 1, radius);
+          const control = pointAt(i + 0.5, radius * (1.08 + (ring % 2) * 0.025));
+          control.x += Math.sin(i + ring) * 2.5;
+          control.y += Math.cos(i * 1.3 + ring) * 2;
+          paths.push("M" + from.x + " " + from.y + " Q" + control.x + " " + control.y + " " + to.x + " " + to.y);
+        }
+      });
+
+      // After the web appears, a few fractured seams reach the edges of the pane.
+      for (let i = 0; i < count; i += 2) {
+        const angle = angleAt(i) + 0.035;
+        const dx = Math.cos(angle);
+        const dy = Math.sin(angle);
+        const edgeDistance = Math.min(
+          dx > 0 ? (width - cx) / dx : dx < 0 ? -cx / dx : Infinity,
+          dy > 0 ? (height - cy) / dy : dy < 0 ? -cy / dy : Infinity
+        );
+        const from = { x: cx + dx * rx * 0.94, y: cy + dy * ry * 0.94 };
+        const to = { x: cx + dx * edgeDistance, y: cy + dy * edgeDistance };
+        const middle = { x: from.x + (to.x - from.x) * 0.52 - dy * 5, y: from.y + (to.y - from.y) * 0.52 + dx * 5 };
+        paths.push("M" + from.x + " " + from.y + " L" + middle.x + " " + middle.y + " L" + to.x + " " + to.y);
+      }
+      crack.innerHTML = paths.map((path) => '<path d="' + path + '"/>').join("");
       shards.forEach((shard, index) => {
         shard.style.left = (5 + (index % 8) * 13) + "%";
         shard.style.top = (index % 2 ? 28 : 72) + "%";
